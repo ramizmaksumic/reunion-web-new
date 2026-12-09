@@ -6,6 +6,7 @@ use App\Http\Controllers\PortfolioController;
 use App\Http\Controllers\PostController;
 use App\Http\Controllers\PriceController;
 use App\Http\Controllers\SinglePageController;
+use App\Http\Controllers\SitemapController;
 use App\Livewire\Admin\Layout;
 use App\Livewire\Admin\Posts\Create;
 use Illuminate\Support\Facades\Route;
@@ -13,7 +14,9 @@ use Illuminate\Support\Facades\Mail;
 
 Route::get('/', function () {
     return view('home');
-});
+})->name('home');
+
+Route::get('/sitemap.xml', SitemapController::class)->name('sitemap');
 
 
 Route::get('/o-nama', [AboutUs::class, 'index'])->name('o-nama');
@@ -55,6 +58,7 @@ Route::post('send-order', [ContactController::class, 'send'])->name('send.order'
 Route::permanentRedirect('/digitalni-savjetnik', '/zatrazi-ponudu')->name('digitalni-savjetnik');
 
 Route::get('/projects/{project}/documentation', [\App\Http\Controllers\ProjectDocumentationController::class, 'show'])
+    ->middleware(['auth', 'admin'])
     ->name('projects.documentation');
 
 

@@ -1,5 +1,7 @@
 @extends('layouts.site')
 
+@section('meta_robots', 'noindex, nofollow')
+
 @section('content')
 <section class="bg-gray-900 text-gray-100 min-h-screen">
     <div class="max-w-7xl mx-auto grid grid-cols-12">

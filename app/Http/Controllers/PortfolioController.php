@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Project;
+use App\Support\SeoUrl;
 use Illuminate\Http\Request;
 
 class PortfolioController extends Controller
@@ -10,9 +11,13 @@ class PortfolioController extends Controller
     /**
      * Display a listing of the resource.
      */
-    public function index()
+    public function index(Request $request)
     {
-        return view('portfolio');
+        $page = ($request->query->all() + ['page' => '1'])['page'];
+        abort_unless(is_string($page) && preg_match('/^[1-9][0-9]*$/D', $page)
+            && filter_var($page, FILTER_VALIDATE_INT) !== false, 404);
+
+        return view('portfolio', ['canonicalUrl' => SeoUrl::portfolio((int) $page)]);
     }
 
     public function portfolioSingle(Project $project)

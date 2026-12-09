@@ -3,11 +3,11 @@
 namespace App\Http\Controllers;
 
 use App\Models\Project;
-use Illuminate\Http\Request;
+use Illuminate\Http\Response;
 
 class ProjectDocumentationController extends Controller
 {
-    public function show(Project $project)
+    public function show(Project $project): Response
     {
         $nodes = $project->structureNodes()
             ->whereNull('parent_id')
@@ -15,6 +15,7 @@ class ProjectDocumentationController extends Controller
             ->with('children.children') // za MVP je dovoljno
             ->get();
 
-        return view('projects.documentation', compact('project', 'nodes'));
+        return response()->view('projects.documentation', compact('project', 'nodes'))
+            ->header('Cache-Control', 'private, no-store');
     }
 }

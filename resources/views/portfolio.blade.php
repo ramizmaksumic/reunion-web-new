@@ -1,5 +1,7 @@
 @extends('layouts.site')
 
+@section('canonical', $canonicalUrl)
+
 @section('title', 'Portfolio | Projekti koje je realizirala Reunion agencija')
 @section('meta_description', 'Pogledajte portfolio Reunion agencije – web stranice, aplikacije, brendiranje i marketinške kampanje koje smo realizirali za naše klijente.')
 @section('meta_keywords', 'portfolio, projekti, reunion agencija')

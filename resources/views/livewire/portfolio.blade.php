@@ -26,7 +26,7 @@
 
     </div>
     <div class="mt-10">
-        {{ $projects->links() }}
+        {{ $projects->links('pagination.portfolio') }}
     </div>
 
 </div>

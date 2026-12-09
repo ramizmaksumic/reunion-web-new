@@ -18,11 +18,15 @@
     <meta property="og:title" content="@yield('og_title', 'Reunion agencija')">
     <meta property="og:description" content="@yield('og_description', 'Web i marketing rješenja')">
     <meta property="og:image" content="@yield('og_image', asset('images/default-og.jpg'))">
-    <meta property="og:url" content="{{ url()->current() }}">
+    @php
+        $canonicalPath = rtrim(request()->getPathInfo(), '/') ?: '/';
+        $canonical = trim($__env->yieldContent('canonical', \App\Support\SeoUrl::ORIGIN . $canonicalPath));
+    @endphp
+    <meta property="og:url" content="{{ $canonical }}">
     <meta property="og:type" content="website">
 
     <!-- canonical -->
-    <link rel="canonical" href="@yield('canonical', url()->current())">
+    <link rel="canonical" href="{{ $canonical }}">
 
     <link href="/assets/fonts/fontawesome/css/all.min.css" rel="stylesheet">
 
