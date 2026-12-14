@@ -54,10 +54,27 @@
 
             </div>
         </div>
-        <div class="w-full overflow-hidden rounded-2xl">
-            <iframe
-                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2903.35978041275!2d17.819022012382117!3d43.30672737464943!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x134b6706878eca97%3A0xfed58d681b154295!2sReunion%20agencija!5e0!3m2!1sbs!2sba!4v1755677570750!5m2!1sbs!2sba"
-                class="w-full h-[350px] md:h-[450px] border-0" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        <div data-consent-map class="h-[350px] w-full overflow-hidden rounded-2xl md:h-[450px]">
+            <div data-map-placeholder class="h-full overflow-y-auto rounded-2xl border border-primary/20 bg-white p-4 sm:p-6">
+                <div class="flex min-h-full flex-col items-start justify-center gap-3 font-body">
+                    <h2 class="font-heading text-lg">Pronađite nas na mapi</h2>
+                    <p>Za prikaz Google Maps sadržaja potrebna je vaša saglasnost za vanjske servise.</p>
+                    <p id="map-consent-description" class="text-sm">Klikom odobravate kategoriju vanjskog sadržaja. Vaš izbor se pamti.</p>
+                    <button type="button" data-map-allow aria-describedby="map-consent-description"
+                            class="rounded-xl bg-primary px-4 py-2 text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
+                        Učitaj Google Maps
+                    </button>
+                    <a href="https://www.google.com/maps/search/?api=1&amp;query=Reunion%20agencija%2C%20Blagaj%20bb%2C%20Mostar"
+                       class="text-primary underline underline-offset-4">Otvori lokaciju u Google Maps</a>
+                </div>
+            </div>
+            <div data-map-mount hidden tabindex="-1" role="region" aria-label="Google Maps" class="h-full"></div>
+            <template>
+                <iframe
+                    data-src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2903.35978041275!2d17.819022012382117!3d43.30672737464943!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x134b6706878eca97%3A0xfed58d681b154295!2sReunion%20agencija!5e0!3m2!1sbs!2sba!4v1755677570750!5m2!1sbs!2sba"
+                    title="Google Maps — lokacija Reunion agencije"
+                    class="h-full w-full border-0" allowfullscreen loading="lazy" referrerpolicy="no-referrer"></iframe>
+            </template>
         </div>
 
 
@@ -67,6 +84,9 @@
 
 
 
+<div class="mx-auto max-w-4xl px-5 py-6">
+    @include('partials.privacy-notice')
+</div>
 <x-project-inquiry-cta />
 
 

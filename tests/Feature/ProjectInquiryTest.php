@@ -45,8 +45,9 @@ class ProjectInquiryTest extends TestCase
 
     public function test_steps_validate_and_preserve_answers(): void
     {
-        Livewire::test(ProjectInquiry::class)->call('next')->assertHasErrors('service')
-            ->set('service', 'other')->call('next')->call('next')->assertHasErrors('answers.kind')
+        Livewire::test(ProjectInquiry::class)->call('next')->assertNotDispatched('inquiry-step')->assertHasErrors('service')
+            ->set('service', 'other')->call('next')->assertDispatched('inquiry-step', from_step: 1, to_step: 2)
+            ->call('next')->assertNotDispatched('inquiry-step')->assertHasErrors('answers.kind')
             ->set('answers', ['kind' => 'Analiza', 'goal' => 'Rezultat', 'start' => 'Kasnije'])
             ->call('next')->assertSet('step', 3)->call('back')->assertSet('answers.kind', 'Analiza')->call('next')->assertSet('step', 3);
     }
@@ -63,14 +64,15 @@ class ProjectInquiryTest extends TestCase
     {
         Storage::fake('public');
         DB::shouldReceive('connection')->never();
-        $this->ready()->call('submit')->assertHasNoErrors()->assertSet('sent', true)->call('submit');
+        $this->ready()->call('submit')->assertHasNoErrors()->assertSet('sent', true)->assertDispatched('inquiry-sent')
+            ->call('submit')->assertNotDispatched('inquiry-sent');
         Mail::assertSent(ProjectInquiryMail::class, 1);
         $this->assertSame([], Storage::disk('public')->allFiles());
     }
 
     public function test_required_contact_and_invalid_options(): void
     {
-        $this->ready()->set('name', '')->set('email', 'invalid')->call('submit')->assertHasErrors(['name', 'email'])->assertSet('sent', false);
+        $this->ready()->set('name', '')->set('email', 'invalid')->call('submit')->assertHasErrors(['name', 'email'])->assertNotDispatched('inquiry-sent')->assertSet('sent', false);
         $this->ready()->set('answers.start', 'manipulated')->call('submit')->assertHasErrors('answers.start');
         Mail::assertNothingSent();
     }
@@ -127,7 +129,7 @@ class ProjectInquiryTest extends TestCase
     public function test_transport_failure_does_not_claim_success(): void
     {
         Mail::shouldReceive('to')->once()->andThrow(new \RuntimeException('private transport details'));
-        $this->ready()->call('submit')->assertSet('sent', false)->assertHasErrors('submission')->assertDontSee('private transport details');
+        $this->ready()->call('submit')->assertNotDispatched('inquiry-sent')->assertSet('sent', false)->assertHasErrors('submission')->assertDontSee('private transport details');
     }
 
     public function test_email_escapes_user_content(): void
@@ -174,7 +176,7 @@ class ProjectInquiryTest extends TestCase
     public function test_logging_transport_is_rejected_without_sending_private_data(): void
     {
         config(['mail.default' => 'log']);
-        $this->ready()->call('submit')->assertSet('sent', false)->assertHasErrors('submission');
+        $this->ready()->call('submit')->assertNotDispatched('inquiry-sent')->assertSet('sent', false)->assertHasErrors('submission');
         Mail::assertNothingSent();
     }
 }

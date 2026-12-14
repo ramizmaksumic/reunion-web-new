@@ -1,3 +1,6 @@
+@if($attributes->has('compact'))
+    <h1 class="font-heading text-2xl md:text-4xl leading-relaxed mb-6">{{ $title }}</h1>
+@else
 <div class="">
 
     <section class="flex flex-col items-center py-16 md:py-32 px-5 text-center">
@@ -24,3 +27,4 @@
         </div>
     </section>
 </div>
+@endif

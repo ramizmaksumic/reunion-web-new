@@ -55,9 +55,14 @@
     <div class=" border-t border-white/20 mt-8">
         <div class="max-w-screen-2xl mx-auto px-6 py-4 flex flex-col md:flex-row justify-between items-center text-xs font-heading">
             <p>© 2025 Reunion d.o.o. | developed by Reunion</p>
-            <div class="flex gap-4 mt-2 md:mt-0">
-                <a href="#">Privacy policy</a>|
-                <a href="#">Terms & conditions</a>
+            <div class="flex flex-wrap justify-center gap-4 mt-2 md:mt-0">
+                @include('partials.policy-links')
+                @if($showCookieConsent ?? false)
+                    <button type="button" data-consent-open aria-haspopup="dialog" aria-controls="cookie-consent-settings"
+                            class="underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-4">
+                        Postavke kolačića
+                    </button>
+                @endif
             </div>
         </div>
     </div>

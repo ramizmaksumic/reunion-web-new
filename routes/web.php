@@ -22,6 +22,8 @@ Route::get('/sitemap.xml', SitemapController::class)->name('sitemap');
 Route::get('/o-nama', [AboutUs::class, 'index'])->name('o-nama');
 
 Route::view('/usluge', 'services')->name('services');
+Route::view('/politika-privatnosti', 'privacy-policy')->name('privacy-policy');
+Route::view('/politika-kolacica', 'cookie-policy')->name('cookie-policy');
 
 // Route::get('/web-design', [SinglePageController::class, 'index'])->name('web.design');
 // Route::get('/web-development', [SinglePageController::class, 'index'])->name('web.dev');

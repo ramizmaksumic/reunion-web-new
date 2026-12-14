@@ -71,10 +71,11 @@
     <div class="flex flex-col md:flex-row gap-5 mt-5">
         <div class="flex flex-col text-xl font-body w-full md:w-1/2">
             <label for="fileInput" class="font-medium">Ubaci dokument</label>
-            <input type="file" name="fileInput" class="bg-secondary file:cursor-pointer file:font-medium  file:py-1 file:px-3 file:rounded-xl file:mr-3 py-3 px-10 rounded-xl mt-3">
+            <input type="file" name="fileInput" id="fileInput" aria-describedby="file-help" class="bg-secondary file:cursor-pointer file:font-medium  file:py-1 file:px-3 file:rounded-xl file:mr-3 py-3 px-10 rounded-xl mt-3">
+            <p id="file-help" class="mt-2 text-sm">@include('partials.attachment-notice')</p>
         </div>
         <div class="flex flex-col text-xl font-body w-full md:w-1/2">
-            <label for="fileInput" class="font-medium">Opiši projekt</label>
+            <label for="description" class="font-medium">Opiši projekt</label>
             <textarea
                 name="description"
                 id="description"
@@ -87,6 +88,7 @@
     </div>
     <div class=" flex flex-col text-xl font-body w-full md:w-1/2">
 
+        @include('partials.privacy-notice')
         <button
             data-sitekey="{{env('RECAPTCHA_SITE_KEY')}}"
             data-callback='onSubmit'

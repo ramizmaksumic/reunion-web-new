@@ -107,15 +107,17 @@ class ProjectInquiry extends Component
         if ($this->step === 2) {
             $this->validate($this->answerRules());
         }
+        $from = $this->step;
         $this->step = min(3, $this->step + 1);
-        $this->dispatch('inquiry-step');
+        $this->dispatch('inquiry-step', from_step: $from, to_step: $this->step);
     }
 
     public function back(): void
     {
+        $from = $this->step;
         $this->step = max(1, $this->step - 1);
         $this->resetValidation();
-        $this->dispatch('inquiry-step');
+        $this->dispatch('inquiry-step', from_step: $from, to_step: $this->step);
     }
 
     public function restoreDraft($draft): void

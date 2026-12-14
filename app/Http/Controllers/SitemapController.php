@@ -16,6 +16,7 @@ class SitemapController extends Controller
             'home', 'o-nama', 'services', 'web-design', 'web-dev', 'social-media',
             'google-ads', 'pr-komunikacija', 'foto-video', 'branding', 'team-building',
             'b4b', 'contact', 'portfolio', 'post', 'project-inquiry',
+            'privacy-policy', 'cookie-policy',
             'ramiz-maksumic', 'maher-al-osta', 'irma-kajan',
         ];
 

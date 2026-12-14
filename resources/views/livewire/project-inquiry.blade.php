@@ -1,4 +1,4 @@
-<div x-data="{
+<div data-inquiry x-data="{
     draftEnabled: false,
     init() {
         this.$watch('draftEnabled', enabled => {
@@ -72,14 +72,13 @@
             @endforeach
             <div><label for="inquiry-document" class="block font-medium mb-2">Projektna dokumentacija (opcionalno)</label>
             <input id="inquiry-document" wire:model="attachment" type="file" accept=".pdf,.doc,.docx,.jpg,.jpeg,.png" aria-describedby="document-help document-error" class="w-full bg-secondary p-3 rounded-xl focus:ring-2 focus:ring-primary">
-            <p id="document-help">Jedan PDF, DOC, DOCX, JPG ili PNG dokument, najviše 4 MB.</p>
+            <p id="document-help">Jedan PDF, DOC, DOCX, JPG ili PNG dokument, najviše 4 MB.
+                @include('partials.attachment-notice')
+            </p>
             <p wire:loading wire:target="attachment" role="status">Dokument se učitava…</p>
             @error('attachment')<p id="document-error" role="alert" class="text-red-700">{{ $message }}</p>@enderror</div>
-            <p class="bg-secondary p-4 rounded-xl">Kontakt podatke i projektne odgovore koristimo za obradu vašeg upita i pripremu ponude.
-                @if(config('inquiry.privacy_url'))<a class="underline text-primary" href="{{ config('inquiry.privacy_url') }}">Politika privatnosti</a>
-                @else<span>Politika privatnosti: poveznica će biti dostupna nakon objave.</span>@endif
-            </p>
         @endif
+        @include('partials.privacy-notice', ['privacyUrl' => config('inquiry.privacy_url')])
         <div style="position:absolute;left:-10000px" aria-hidden="true"><label for="inquiry-website">Ostavite prazno</label><input id="inquiry-website" wire:model="website" type="text" tabindex="-1" autocomplete="off"></div>
         @error('submission')<p role="alert" class="text-red-700">{{ $message }}</p>@enderror
         <div class="flex flex-wrap gap-4 pt-4">

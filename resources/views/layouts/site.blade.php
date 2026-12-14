@@ -34,6 +34,10 @@
 
     <title>@yield('title', 'Reunion web & marketing agencija Mostar')</title>
 
+    @if($analytics = \App\Support\Analytics::page(request()))
+        <meta name="reunion-analytics" content="{{ json_encode($analytics, JSON_UNESCAPED_SLASHES) }}">
+    @endif
+
     @if(request()->routeIs('project-inquiry'))
         @vite(['resources/css/app.css', 'resources/js/inquiry.js'])
     @else
@@ -42,6 +46,15 @@
 </head>
 
 <body class="font-sans antialiased overflow-x-hidden">
+    @php
+        $showCookieConsent = request()->routeIs(
+            'home', 'o-nama', 'services', 'web-design', 'web-dev', 'social-media',
+            'google-ads', 'pr-komunikacija', 'foto-video', 'branding', 'team-building',
+            'b4b', 'ramiz-maksumic', 'maher-al-osta', 'irma-kajan', 'portfolio',
+            'single-portfolio', 'contact', 'post', 'single-post', 'project-inquiry',
+            'privacy-policy', 'cookie-policy'
+        );
+    @endphp
     <div class="min-h-screen flex flex-col">
         {{-- ovdje ide tvoj header/navbar --}}
         @include('partials.nav')
@@ -53,9 +66,9 @@
         @include('partials.footer')
     </div>
 
-
-
-
+    @if($showCookieConsent)
+        @include('partials.cookie-consent')
+    @endif
 </body>
 
 </html>
