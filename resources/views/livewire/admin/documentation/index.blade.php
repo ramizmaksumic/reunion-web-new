@@ -1,13 +1,15 @@
 <div class="flex gap-6">
-
-
-
-
     {{-- TREE --}}
     <div class="w-1/3 bg-gray-800 p-4 rounded">
-        <h2 class="text-gray-100 mb-4 font-bold">
-            Dokumentacija – {{ $project->name }}
-        </h2>
+        <label class="text-gray-100">Dokumentacija
+            <select wire:change="selectProject($event.target.value)" class="block w-full bg-gray-800">
+                <option disabled @selected(!$project)>Odaberite projekt</option>
+                @foreach($projects as $option)
+                    <option value="{{ $option->id }}" @selected($project?->id === $option->id)>{{ $option->name }}</option>
+                @endforeach
+            </select>
+        </label>
+        @if($project)
 
         <button
             wire:click="create"
@@ -17,9 +19,10 @@
 
         <ul class="space-y-2">
             @foreach($nodes as $node)
-            @include('admin.projects.partials.node-admin', ['node' => $node])
+            @include('livewire.admin.documentation.node', ['node' => $node])
             @endforeach
         </ul>
+        @endif
     </div>
 
     {{-- FORM --}}
@@ -32,23 +35,23 @@
         <div class="space-y-4">
             <input wire:model="name" class="w-full bg-gray-800 p-2 rounded" placeholder="Naziv">
 
-            <select wire:model="type" class="w-full bg-gray-800 p-2 rounded">
-                <option value="section">Sekcija</option>
-                <option value="text">Tekst</option>
+            <select wire:model.live="type" @disabled($nodeId) class="w-full bg-gray-800 p-2 rounded">
+                <option value="folder">Folder</option>
                 <option value="file">Fajl</option>
             </select>
 
-            @if($type === 'text')
             <textarea wire:model="content" class="w-full bg-gray-800 p-2 rounded" rows="6"></textarea>
-            @endif
 
             @if($type === 'file')
             <input type="file" wire:model="file">
             @endif
 
+            @error('name') <p role="alert">{{ $message }}</p> @enderror
+            @error('file') <p role="alert">{{ $message }}</p> @enderror
+            @error('type') <p role="alert">{{ $message }}</p> @enderror
             <label class="flex items-center gap-2 text-gray-100">
                 <input type="checkbox" wire:model="is_public">
-                Javno vidljivo
+                Javna oznaka (prilog je uvijek privatan)
             </label>
 
             <div class="flex gap-2">

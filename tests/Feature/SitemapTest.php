@@ -32,14 +32,14 @@ it('serves only unique canonical public URLs as XML', function () {
     $urls = array_map('strval', $document->xpath('//*[local-name()="loc"]'));
     $paths = [
         '/politika-privatnosti', '/politika-kolacica',
-        '/', '/o-nama', '/usluge', '/portfolio', '/b4b', '/izrada-web-stranica',
+        '/', '/o-nama', '/usluge', '/portfolio', '/b4b', '/izrada-web-stranica', '/izrada-web-shopa', '/seo-optimizacija', '/odrzavanje-web-stranica', '/vodjenje-drustvenih-mreza',
         '/izrada-web-aplikacija', '/digitalni-marketing', '/google-ads', '/pr-komunikacija',
         '/branding', '/team-building', '/novosti', '/kontakt', '/foto-video', '/zatrazi-ponudu',
         '/team/ramiz-maksumic', '/team/maher-al-osta', '/team/irma-kajan',
         '/novosti/objava', '/novosti/a%26b%3Fc', '/portfolio/single/projekt', '/portfolio/single/aktivan',
     ];
 
-    expect($urls)->toEqualCanonicalizing(array_map(fn ($path) => 'https://reunionagencija.com' . $path, $paths))
+    expect($urls)->toHaveCount(29)->toEqualCanonicalizing(array_map(fn ($path) => 'https://reunionagencija.com' . $path, $paths))
         ->and($urls)->toBe(array_values(array_unique($urls)))
         ->and($urls)->not->toContain('https://reunionagencija.com/projects/' . $project->id . '/documentation')
         ->and($document->xpath('//*[local-name()="lastmod"]'))->toBe([])

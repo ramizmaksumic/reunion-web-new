@@ -29,6 +29,15 @@ return [
     */
 
     'disks' => [
+        'documentation' => [
+            'driver' => 'local',
+            'root' => storage_path('app/documentation'),
+            'visibility' => 'private',
+            'directory_visibility' => 'private',
+            'serve' => false,
+            'throw' => true,
+        ],
+
         'inquiry-temporary' => [
             'driver' => 'local',
             'root' => storage_path('app/private/livewire'),

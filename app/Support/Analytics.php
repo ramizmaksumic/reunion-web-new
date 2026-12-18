@@ -20,7 +20,7 @@ final class Analytics
         $type = match ($name) {
             'home' => 'home',
             'services' => 'service_listing',
-            'web-design', 'web-dev', 'social-media', 'google-ads', 'pr-komunikacija',
+            'web-design', 'web-shop', 'seo-optimization', 'website-maintenance', 'social-media-management', 'web-dev', 'social-media', 'google-ads', 'pr-komunikacija',
             'foto-video', 'branding', 'team-building', 'b4b' => 'service_detail',
             'portfolio' => 'portfolio_listing',
             'single-portfolio' => 'project_detail',

@@ -7,6 +7,7 @@ use App\Http\Controllers\PostController;
 use App\Http\Controllers\PriceController;
 use App\Http\Controllers\SinglePageController;
 use App\Http\Controllers\SitemapController;
+use App\Http\Controllers\ProjectDocumentationController;
 use App\Livewire\Admin\Layout;
 use App\Livewire\Admin\Posts\Create;
 use Illuminate\Support\Facades\Route;
@@ -29,6 +30,10 @@ Route::view('/politika-kolacica', 'cookie-policy')->name('cookie-policy');
 // Route::get('/web-development', [SinglePageController::class, 'index'])->name('web.dev');
 
 Route::view('izrada-web-stranica', 'web-design')->name('web-design');
+Route::view('izrada-web-shopa', 'web-shop')->name('web-shop');
+Route::view('seo-optimizacija', 'seo-optimization')->name('seo-optimization');
+Route::view('odrzavanje-web-stranica', 'website-maintenance')->name('website-maintenance');
+Route::view('vodjenje-drustvenih-mreza', 'social-media-management')->name('social-media-management');
 Route::view('izrada-web-aplikacija', 'web-dev')->name('web-dev');
 Route::view('digitalni-marketing', 'social-media')->name('social-media');
 Route::view('google-ads', 'google-ads')->name('google-ads');
@@ -59,9 +64,14 @@ Route::post('send-order', [ContactController::class, 'send'])->name('send.order'
 
 Route::permanentRedirect('/digitalni-savjetnik', '/zatrazi-ponudu')->name('digitalni-savjetnik');
 
-Route::get('/projects/{project}/documentation', [\App\Http\Controllers\ProjectDocumentationController::class, 'show'])
+Route::get('/projects/{project}/documentation', [ProjectDocumentationController::class, 'show'])
     ->middleware(['auth', 'admin'])
     ->name('projects.documentation');
+
+Route::get('/projects/{project}/documentation/{node}/download', [ProjectDocumentationController::class, 'download'])
+    ->whereNumber('node')
+    ->middleware(['auth', 'admin'])
+    ->name('projects.documentation.download');
 
 
 Route::middleware(['auth', 'admin'])

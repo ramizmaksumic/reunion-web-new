@@ -14,10 +14,10 @@
 
 <section class="bg-secondary md:py-20">
 
-    <div class="grid grid-cols-1 md:grid-cols-3 justify-between mx-auto max-w-screen-2xl gap-x-5">
+    <div class="grid grid-cols-1 md:grid-cols-3 [overflow-wrap:anywhere] justify-between mx-auto max-w-screen-2xl gap-x-5">
 
         <!-- Lijeva kolona 2/3 -->
-        <div class="col-span-2">
+        <div class="md:col-span-2">
             <div>
                 <img src="{{ URL::asset('storage/' . $post->image) }}" alt="" class="rounded-xl px-3 md:px-0">
                 <span class="flex flex-row justify-between px-3 mt-2">
@@ -85,7 +85,7 @@
 
                     <img
                         src="{{ asset('storage/'.$singlePost->image) }}"
-                        class="w-32 h-20 object-cover rounded-lg">
+                        class="w-32 max-w-[40%] shrink-0 h-20 object-cover rounded-lg">
 
                     <div>
                         <h3 class="font-semibold text-gray-800 group-hover:text-primary transition">

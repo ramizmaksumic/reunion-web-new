@@ -15,7 +15,7 @@
     <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mx-auto max-w-screen-2xl px-4">
 
         <!-- Lijeva sekcija (2/3) - Postovi -->
-        <div class="col-span-2 space-y-8">
+        <div class="md:col-span-2 min-w-0 space-y-8">
             <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
 
                 <!-- Post kartica -->
@@ -26,8 +26,8 @@
                     <img src="{{ asset('storage/' . $post->image) }}" alt="{{$post->title}}" class="w-full h-70 object-cover ">
                     <div class="p-6">
                         <p class="text-sm text-gray-500">{{$post->created_at->format('M-d Y')}}</p>
-                        <h2 class="text-2xl font-heading mt-2 mb-3">{{ $post->title }}</h2>
-                        <p class="text-lg text-gray-700 mb-4">
+                        <h2 class="text-2xl font-heading [overflow-wrap:anywhere] mt-2 mb-3">{{ $post->title }}</h2>
+                        <p class="text-lg text-gray-700 mb-4 [overflow-wrap:anywhere]">
                             {!! \Illuminate\Support\Str::limit(strip_tags($post->body), 120) !!}
                         </p>
                         <a href="{{ route('single-post', $post) }}"
@@ -48,7 +48,7 @@
 
             <!-- Paginacija -->
             <div class="flex justify-center mt-8">
-                <nav class="flex items-center space-x-2">
+                <nav class="flex flex-wrap justify-center items-center gap-2">
                     <a href="#"
                         class="px-4 py-2 bg-secondary rounded-xl hover:bg-primary hover:text-default">« Prethodna</a>
                     <a href="#"
@@ -67,7 +67,7 @@
         </div>
 
         <!-- Desna sekcija (1/3) - Sidebar -->
-        <div class="col-span-1 space-y-8">
+        <div class="col-span-1 min-w-0 space-y-8 [overflow-wrap:anywhere]">
 
             <!-- Search box -->
             <div class="bg-secondary p-6 rounded-2xl">

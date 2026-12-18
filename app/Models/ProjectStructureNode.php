@@ -6,6 +6,15 @@ use Illuminate\Database\Eloquent\Model;
 
 class ProjectStructureNode extends Model
 {
+    protected $hidden = ['file_path'];
+
+    // Only server-generated paths belonging to this project are eligible.
+    public function attachmentPath(): ?string
+    {
+        return preg_match('~^'.$this->project_id.'/[A-Za-z0-9]{40}(?:[.][A-Za-z0-9]+)?$~D', $this->file_path ?? '')
+            ? $this->file_path : null;
+    }
+
     protected $fillable = [
         'project_id',
         'parent_id',

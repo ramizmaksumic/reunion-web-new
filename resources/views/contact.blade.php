@@ -30,9 +30,9 @@
                     <i class="fa fa-phone text-2xl"></i>
                     <p class="font-body text-xl">+387 61 910 161</p>
                 </div>
-                <div class="flex mt-8 gap-x-5">
+                <div class="flex mt-8 gap-x-2 sm:gap-x-5">
                     <i class="fa fa-envelope text-2xl"></i>
-                    <p class="font-body text-xl">info@reunionagencija.com</p>
+                    <p class="font-body text-xl [overflow-wrap:anywhere]">info@reunionagencija.com</p>
                 </div>
                 <div class="flex flex-wrap justify-center mt-8 gap-x-5 gap-y-2">
                     <a href="https://www.facebook.com/Reunionmarketingagencija" target="_blank" class="font-heading text-base sm:text-xl hover:text-primary transition">

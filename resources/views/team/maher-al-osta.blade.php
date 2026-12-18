@@ -16,7 +16,7 @@
         <div class="bg-white shadow-xl rounded-2xl overflow-hidden grid grid-cols-1 md:grid-cols-3">
 
             {{-- LIJEVA KOLONA --}}
-            <aside class="bg-gray-900 text-white p-8 md:col-span-1">
+            <aside class="bg-gray-900 text-white p-8 md:max-lg:px-4 md:col-span-1">
 
                 {{-- SLIKA --}}
                 <div class="flex flex-col items-center text-center">
@@ -28,7 +28,7 @@
                 </div>
 
                 {{-- INFO --}}
-                <div class="mt-8 space-y-3 text-sm">
+                <div class="mt-8 space-y-3 text-sm [overflow-wrap:anywhere]">
                     <p><strong>Email:</strong> info@reunionagencija.com</p>
                     <p><strong>Telefon:</strong> +387 61 606 559</p>
                     <p><strong>Lokacija:</strong> Sarajevo</p>

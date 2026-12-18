@@ -50,6 +50,16 @@ class Project extends Model
 
     protected static function booted()
     {
+        static::deleted(function (Project $project) {
+            $id = (int) $project->getKey();
+            if ($id < 1) {
+                return;
+            }
+            $project->getConnection()->afterCommit(function () use ($id) {
+                Storage::disk('documentation')->deleteDirectory((string) $id);
+            });
+        });
+
         static::deleting(function ($project) {
 
             // obriši cover sliku

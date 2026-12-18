@@ -7,7 +7,7 @@ const campaigns = {
 };
 const referrers = ['google.com', 'google.ba', 'bing.com', 'facebook.com', 'instagram.com', 'linkedin.com'];
 const locations = ['header', 'mobile_menu', 'content'];
-const services = ['izrada-web-stranica', 'izrada-web-aplikacija', 'digitalni-marketing',
+const services = ['izrada-web-stranica', 'izrada-web-shopa', 'seo-optimizacija', 'odrzavanje-web-stranica', 'vodjenje-drustvenih-mreza', 'izrada-web-aplikacija', 'digitalni-marketing',
     'google-ads', 'pr-komunikacija', 'foto-video', 'branding', 'team-building', 'b4b'];
 
 // Pure schema check, with no access to the tag or browser state.

@@ -7,56 +7,17 @@
         format("woff2"); /* Chrome 36+, Opera 23+, Firefox 39+, Safari 12+, iOS 10+ */
 }
 
-/* saira-regular - latin-ext */
 @font-face {
-    font-display: swap; /* Check https://developer.mozilla.org/en-US/docs/Web/CSS/@font-face/font-display for other options. */
-    font-family: "Saira";
+    font-family: "Inter";
     font-style: normal;
-    font-weight: 400;
-    src: url("../fonts/saira/saira-v23-latin-ext-regular.woff2") format("woff2"); /* Chrome 36+, Opera 23+, Firefox 39+, Safari 12+, iOS 10+ */
-}
-/* saira-500 - latin-ext */
-@font-face {
-    font-display: swap; /* Check https://developer.mozilla.org/en-US/docs/Web/CSS/@font-face/font-display for other options. */
-    font-family: "Saira";
-    font-style: normal;
-    font-weight: 500;
-    src: url("../fonts/saira/saira-v23-latin-ext-500.woff2") format("woff2"); /* Chrome 36+, Opera 23+, Firefox 39+, Safari 12+, iOS 10+ */
-}
-/* saira-600 - latin-ext */
-@font-face {
-    font-display: swap; /* Check https://developer.mozilla.org/en-US/docs/Web/CSS/@font-face/font-display for other options. */
-    font-family: "Saira";
-    font-style: normal;
-    font-weight: 600;
-    src: url("../fonts/saira/saira-v23-latin-ext-600.woff2") format("woff2"); /* Chrome 36+, Opera 23+, Firefox 39+, Safari 12+, iOS 10+ */
-}
-/* saira-700 - latin-ext */
-@font-face {
-    font-display: swap; /* Check https://developer.mozilla.org/en-US/docs/Web/CSS/@font-face/font-display for other options. */
-    font-family: "Saira";
-    font-style: normal;
-    font-weight: 700;
-    src: url("../fonts/saira/saira-v23-latin-ext-700.woff2") format("woff2"); /* Chrome 36+, Opera 23+, Firefox 39+, Safari 12+, iOS 10+ */
-}
-/* saira-800 - latin-ext */
-@font-face {
-    font-display: swap; /* Check https://developer.mozilla.org/en-US/docs/Web/CSS/@font-face/font-display for other options. */
-    font-family: "Saira";
-    font-style: normal;
-    font-weight: 800;
-    src: url("../fonts/saira/saira-v23-latin-ext-800.woff2") format("woff2"); /* Chrome 36+, Opera 23+, Firefox 39+, Safari 12+, iOS 10+ */
-}
-/* saira-900 - latin-ext */
-@font-face {
-    font-display: swap; /* Check https://developer.mozilla.org/en-US/docs/Web/CSS/@font-face/font-display for other options. */
-    font-family: "Saira";
-    font-style: normal;
-    font-weight: 900;
-    src: url("../fonts/saira/saira-v23-latin-ext-900.woff2") format("woff2"); /* Chrome 36+, Opera 23+, Firefox 39+, Safari 12+, iOS 10+ */
+    font-weight: 100 900;
+    font-display: swap;
+    src: url("../fonts/inter/InterVariable.woff2") format("woff2");
 }
 
 @import "tailwindcss";
+@import "./homepage.css";
+@import "./footer.css";
 
 @tailwind base;
 @tailwind components;
@@ -68,12 +29,9 @@
 @source '../**/*.js';
 
 @theme {
-    --font-sans:
-        "Instrument Sans", ui-sans-serif, system-ui, sans-serif,
-        "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol",
-        "Noto Color Emoji";
+    --font-sans: "Inter", sans-serif;
     --font-heading: "Michroma", sans-serif;
-    --font-body: "Saira", sans-serif;
+    --font-body: "Inter", sans-serif;
 
     --color-primary: #5230e5;
     --color-secondary: #f5f5f5;
@@ -82,4 +40,45 @@
 
 [x-cloak] {
     display: none !important;
+}
+
+body :is(button, input, textarea, select, a.bg-primary, a[data-quote]) {
+    font-family: var(--font-body);
+}
+
+body :is(button, a.bg-primary, a[data-quote]):not(.font-semibold) {
+    font-weight: 500;
+}
+
+/* On older service pages the label and counter share one narrow column. */
+#projects-number {
+    flex-wrap: wrap;
+    row-gap: 1rem;
+}
+
+.site-wrap {
+    width: min(1240px, 100% - clamp(36px, 8vw, 100px));
+    margin-inline: auto;
+}
+
+.site-quote {
+    padding: 12px 30px;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    background: #5030e8;
+    color: white;
+    border-radius: 9px;
+    font: 500 1rem/1.4 var(--font-body);
+}
+
+.site-quote:hover { background: #4023ca; }
+:is(.site-header, .site-footer, .home-hero) :focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 4px;
+}
+:is(.site-header, .home-hero) .site-quote:focus-visible { outline-color: #281078; }
+
+@media (width < 80rem) {
+    #site-menu:not([data-open="true"]) { display: none; }
 }

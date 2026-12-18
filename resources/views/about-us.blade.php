@@ -128,7 +128,7 @@
 
 <section class=" bg-secondary py-8 mt-8">
     <div class="flex flex-col mx-auto px-5 md:px-16 max-w-screen-xl pb-5 md:py-5 md:mt-5">
-        <h2 class="font-heading text-5xl text-center">Voditelji projekata</h2>
+        <h2 class="font-heading text-5xl text-center -mx-2 sm:mx-0">Voditelji projekata</h2>
 
         <p class="font-body text-center mt-8 text-xl">
             Stručnjaci koji vode vaše projekte i čine temelj našeg kolektiva, uz podršku tima profesionalaca s bogatim iskustvom u digitalnom marketingu i web rješenjima.

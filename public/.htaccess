@@ -5,6 +5,9 @@
 
     RewriteEngine On
 
+    # Deny legacy public attachments before static-file and redirect handling.
+    RewriteRule ^storage/+documentation(?:/+|$) - [F,NC,L]
+
     # Kanonski domen: https://reunionagencija.com (bez www, uvijek https)
     RewriteCond %{HTTP_HOST} ^www\.reunionagencija\.com$ [NC,OR]
     RewriteCond %{HTTPS} off

@@ -25,10 +25,12 @@ if ($port !== 18762 && ($_SERVER['HTTP_X_BROWSER_GUARD'] ?? '') !== 'mock-only')
     http_response_code(403);
     exit;
 }
-$pages = ['/', '/kontakt', '/login', '/register', '/politika-privatnosti', '/politika-kolacica'];
+$pages = ['/', '/izrada-web-shopa', '/izrada-web-aplikacija', '/digitalni-marketing', '/seo-optimizacija', '/odrzavanje-web-stranica', '/vodjenje-drustvenih-mreza', '/kontakt', '/login', '/register', '/politika-privatnosti', '/politika-kolacica'];
 if ($port === 18763) {
-    $pages = array_merge($pages, ['/izrada-web-stranica', '/portfolio/single/browser-project',
-        '/zatrazi-ponudu', '/livewire/livewire.min.js', '/team/irma-kajan']);
+    $pages = array_merge($pages, ['/izrada-web-stranica', '/portfolio', '/novosti', '/novosti/browser-post', '/usluge',
+        '/google-ads', '/pr-komunikacija', '/foto-video', '/branding', '/team-building', '/portfolio/single/browser-project',
+        '/zatrazi-ponudu', '/livewire/livewire.min.js', '/team/irma-kajan', '/team/maher-al-osta', '/team/ramiz-maksumic', '/b4b', '/o-nama',
+        '/forgot-password', '/reset-password/local', '/novosti/long-post', '/portfolio/single/long-project']);
 }
 if (! in_array($path, $pages, true)) {
     if (preg_match('~^/(assets|images|build)/[a-zA-Z0-9_./-]+\.(css|js|woff2?|ttf|svg|png|jpe?g|webp|ico)$~iD', $path)
@@ -88,16 +90,52 @@ $app->booted(function () use ($enabled, $id, $path) {
         exit('Unsafe browser test configuration.');
     }
 
-    if ($path === '/portfolio/single/browser-project') {
+    if ($path === '/') {
+        Illuminate\Support\Facades\DB::connection('sqlite')->getPdo()->exec(<<<'SQL'
+            CREATE TABLE projects (slug TEXT PRIMARY KEY, status TEXT);
+            INSERT INTO projects VALUES ('via-car-rental', 'aktivan'), ('dzenad-dzino', 'aktivan'), ('hercegovinaliijek', 'aktivan');
+            CREATE TABLE categories (id INTEGER PRIMARY KEY, name TEXT);
+            INSERT INTO categories VALUES (1, 'Web dizajn'), (2, 'Marketing');
+            CREATE TABLE posts (id INTEGER PRIMARY KEY, slug TEXT, title TEXT, image TEXT, category_id INTEGER, created_at TEXT);
+            INSERT INTO posts VALUES
+                (1, 'prvi', 'Prvi članak', NULL, 1, '2025-01-01'),
+                (2, 'drugi', 'Drugi članak o planiranju sadržaja', NULL, 2, '2025-01-02'),
+                (3, 'treci', 'Kako provjeriti čitljivost na manjim ekranima?', 'posts/missing.jpg', 1, '2025-01-03');
+            SQL);
+    }
+
+    if (in_array($path, ['/novosti/long-post', '/novosti', '/novosti/browser-post'], true)) {
+        Illuminate\Support\Facades\DB::connection('sqlite')->getPdo()->exec(<<<'SQL'
+            CREATE TABLE tags (id INTEGER PRIMARY KEY, name TEXT);
+            CREATE TABLE post_tag (post_id INTEGER, tag_id INTEGER);
+            CREATE TABLE posts (id INTEGER PRIMARY KEY, slug TEXT, title TEXT, body TEXT, image TEXT, created_at TEXT);
+            INSERT INTO posts VALUES (2, 'long-post', 'Digitalna transformacija i planiranje komunikacije za poslovne korisnike', '<p>https://example.test/abcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyz</p>', 'fixture.jpg', '2026-01-02');
+            INSERT INTO posts VALUES (1, 'browser-post', 'Članak za provjeru', 'Čćžšđ', 'fixture.jpg', '2026-01-01');
+            SQL);
+    }
+
+    if ($path === '/portfolio') {
+        Illuminate\Support\Facades\DB::connection('sqlite')->getPdo()->exec(<<<'SQL'
+            CREATE TABLE categories (id INTEGER PRIMARY KEY, name TEXT, slug TEXT);
+            CREATE TABLE projects (id INTEGER PRIMARY KEY, slug TEXT, name TEXT, description TEXT, image TEXT);
+            WITH RECURSIVE n(i) AS (SELECT 2 UNION ALL SELECT i+1 FROM n WHERE i<10)
+            INSERT INTO projects SELECT i, 'long-project', 'Digitalna transformacija poslovanja ' || i, 'Opis projekta', 'fixture.jpg' FROM n;
+            INSERT INTO projects VALUES (1, 'browser-project', 'Testni projekt', 'Čćžšđ', 'fixture.jpg');
+            SQL);
+    }
+
+    if (in_array($path, ['/portfolio/single/browser-project', '/portfolio/single/long-project'], true)) {
         // Only the tables read by this route, on this request's checked SQLite connection.
         Illuminate\Support\Facades\DB::connection('sqlite')->getPdo()->exec(<<<'SQL'
-            CREATE TABLE projects (id INTEGER PRIMARY KEY, slug TEXT, name TEXT, category_id INTEGER, description TEXT);
+            CREATE TABLE projects (id INTEGER PRIMARY KEY, slug TEXT, name TEXT, category_id INTEGER, description TEXT, image TEXT);
             CREATE TABLE categories (id INTEGER PRIMARY KEY, name TEXT);
             CREATE TABLE tags (id INTEGER PRIMARY KEY, name TEXT);
             CREATE TABLE project_tag (project_id INTEGER, tag_id INTEGER);
             CREATE TABLE project_images (project_id INTEGER, path TEXT);
             INSERT INTO categories VALUES (1, 'Browser category');
-            INSERT INTO projects VALUES (1, 'browser-project', 'Synthetic project', 1, 'Test description');
+            INSERT INTO projects VALUES (1, 'browser-project', 'Synthetic project', 1, 'Test description', 'fixture.jpg');
+            INSERT INTO projects VALUES (2, 'long-project', 'Digitalna transformacija i komunikacija za poslovne korisnike', 1, 'Opis projekta i plan razvoja digitalnih usluga', 'fixture.jpg');
+            INSERT INTO project_images VALUES (2, 'fixture.jpg');
             SQL);
     }
 });

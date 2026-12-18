@@ -5,7 +5,9 @@ import { analyticsBox, banner, blockedMap, button, checkDialog, cookie, customiz
 test('fresh visitor can navigate without choosing', async ({ page }) => {
     await page.goto('/');
     await fresh(page);
-    const contact = page.getByRole('main').getByRole('link', { name: /sastanak/ });
+    const menu = page.getByRole('button', { name: 'Glavni meni' });
+    if (await menu.isVisible()) await menu.click();
+    const contact = page.getByRole('banner').getByRole('link', { name: 'Kontakt', exact: true });
     await contact.evaluate(link => link.scrollIntoView({ block: 'start' }));
     await contact.click();
     await expect(page).toHaveURL('/kontakt');

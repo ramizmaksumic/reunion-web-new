@@ -1,7 +1,7 @@
 import { test, expect } from './fixtures.js';
 
 for (const [path, heading] of [
-    ['/', 'Reunion web & marketing'],
+    ['/', 'Dizajn. Tehnologija. Digitalni razvoj.'],
     ['/politika-privatnosti', 'Politika privatnosti'],
     ['/politika-kolacica', 'Politika kolačića'],
 ]) {

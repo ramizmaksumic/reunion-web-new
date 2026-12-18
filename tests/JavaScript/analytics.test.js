@@ -82,6 +82,60 @@ test('withdraw during load discards pending events, blocked script stays inert',
     assert.deepEqual(blocked.names(), []);
 });
 
+test('social media management and digital marketing keep distinct service slugs', () => {
+    for (const slug of ['vodjenje-drustvenih-mreza', 'digitalni-marketing']) {
+        const b = browser('service_detail', '/' + slug, false);
+        b.sync(true);
+        b.scripts[0].onload();
+        b.sync(true);
+        b.click('https:', 'content');
+        b.sync(false);
+        b.click('https:', 'content');
+        assert.deepEqual(b.names(), ['page_view', 'view_service', 'quote_cta_click']);
+        assert.equal(b.events()[1][2].service_slug, slug);
+        assert.equal(b.events()[2][2].service_slug, slug);
+    }
+});
+
+test('maintenance sends the approved slug once per view and on the generic CTA', () => {
+    const b = browser('service_detail', '/odrzavanje-web-stranica', false);
+    assert.equal(b.scripts.length, 0);
+    b.sync(true);
+    b.scripts[0].onload();
+    b.sync(true);
+    b.click('https:', 'content');
+    assert.deepEqual(b.names(), ['page_view', 'view_service', 'quote_cta_click']);
+    assert.equal(b.events()[1][2].service_slug, 'odrzavanje-web-stranica');
+    assert.equal(b.events()[2][2].service_slug, 'odrzavanje-web-stranica');
+    assert.equal(b.events()[2][2].source_page_type, 'service_detail');
+});
+
+test('SEO uses the approved path after consent and stops tracking on withdrawal', () => {
+    const b = browser('service_detail', '/seo-optimizacija', false);
+    b.sync(true);
+    b.scripts[0].onload();
+    b.sync(true);
+    b.click('https:', 'content');
+    b.sync(false);
+    b.click('https:', 'content');
+    assert.deepEqual(b.names(), ['page_view', 'view_service', 'quote_cta_click']);
+    assert.equal(b.events()[1][2].service_slug, 'seo-optimizacija');
+    assert.equal(b.events()[2][2].service_slug, 'seo-optimizacija');
+});
+
+test('web shop uses the approved path slug and a single consented view', () => {
+    const b = browser('service_detail', '/izrada-web-shopa', false);
+    assert.equal(b.scripts.length, 0);
+    b.sync(true);
+    b.scripts[0].onload();
+    b.sync(true);
+    b.click('https:', 'content');
+    assert.deepEqual(b.names(), ['page_view', 'view_service', 'quote_cta_click']);
+    assert.equal(b.events()[1][2].service_slug, 'izrada-web-shopa');
+    assert.equal(b.events()[2][2].service_slug, 'izrada-web-shopa');
+    assert.equal(b.events()[2][2].source_page_type, 'service_detail');
+});
+
 test('trusted details, fixed campaign vocabulary, controlled CTA and sanitized page fields', () => {
     const b = browser('service_detail', '/izrada-web-stranica', true);
     b.scripts[0].onload();

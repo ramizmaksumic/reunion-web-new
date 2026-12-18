@@ -19,6 +19,10 @@
         </span>
     </div>
 
+    @if($node->type === 'file' && $node->attachmentPath())
+        <a class="underline" href="{{ route('projects.documentation.download', [$project, $node]) }}">Preuzmi prilog</a>
+    @endif
+
     @if($node->children->count())
     <ul x-show="open" x-cloak class="ml-4 mt-2 space-y-2">
         @foreach($node->children as $child)

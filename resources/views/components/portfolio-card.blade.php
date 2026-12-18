@@ -1,6 +1,6 @@
 @props(['project'])
 
-<div class="bg-white rounded-xl shadow hover:shadow-lg p-5 transition">
+<div class="bg-white rounded-xl shadow hover:shadow-lg p-5 transition [overflow-wrap:anywhere]">
     <img
         src="{{ asset(path: "storage/" . $project->image) }}"
         alt="{{ $project->name }}"

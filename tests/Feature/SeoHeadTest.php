@@ -19,4 +19,4 @@ it('renders exactly one canonical and Open Graph URL without tracking', function
     foreach (['title', "meta[@name='description']", "meta[@name='robots']"] as $tag) {
         expect($xpath->query('/html/head/' . $tag)->length)->toBe(1);
     }
-})->with(['/', '/izrada-web-stranica', '/foto-video', '/portfolio', '/zatrazi-ponudu']);
+})->with(['/', '/izrada-web-stranica', '/izrada-web-shopa', '/seo-optimizacija', '/odrzavanje-web-stranica', '/vodjenje-drustvenih-mreza', '/foto-video', '/portfolio', '/zatrazi-ponudu']);

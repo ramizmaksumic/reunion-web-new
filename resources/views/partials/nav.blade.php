@@ -1,82 +1,27 @@
-<header class="mt-4" x-data="{ open: false }">
-    <div class="container mx-auto flex items-center justify-between py-2 md:shadow-xl md:px-5 md:rounded-2xl">
-        <!-- Logo -->
-        <div>
-            <a href="/">
-                <picture>
-                    <!-- mobile -->
-                    <source
-                        srcset="{{ URL::asset('images/Reunion-logo-mobile.png') }}"
-                        media="(max-width: 768px)">
-
-                    <!-- desktop fallback -->
-                    <img
-                        src="{{ URL::asset('images/logo.png') }}"
-                        width="300"
-                        height="102"
-                        alt="Reunion logo"
-                        class="w-[200px] h-full md:w-[300px]"
-                        loading="eager"
-                        fetchpriority="high">
-                </picture>
-            </a>
-        </div>
-
-        <!-- Navigacija (desktop) -->
-        <nav class="hidden md:flex">
-            <ul class="flex gap-3 font-heading font-bold">
-                <li class="py-2 px-4 hover:bg-primary rounded-xl transition duration-350 hover:text-default {{ (request()->routeIs('o-nama')) ? 'bg-primary text-default' : '' }}"><a href="{{ route('o-nama')}}">O nama</a></li>
-                <li class="py-2 px-4 hover:bg-primary rounded-xl transition duration-350 hover:text-default {{ (request()->routeIs('services')) ? 'bg-primary text-default' : '' }}"><a href="{{ route('services') }}">Usluge</a></li>
-                <li class="py-2 px-4 hover:bg-primary rounded-xl transition duration-350 hover:text-default {{ (request()->routeIs('b4b')) ? 'bg-primary text-default' : '' }}"><a href="{{ route('b4b') }}">B4B</a></li>
-
-                <li class="py-2 px-4 hover:bg-primary rounded-xl transition duration-350 hover:text-default {{ (request()->routeIs('portfolio')) ? 'bg-primary text-default' : '' }}"><a href="{{ route('portfolio') }}">Portfolio</a></li>
-                <li class="py-2 px-4 hover:bg-primary rounded-xl transition duration-350 hover:text-default {{ (request()->routeIs('post')) ? 'bg-primary text-default' : '' }}"><a href="{{ route('post') }}">Novosti</a></li>
-                <li class="py-2 px-4 hover:bg-primary rounded-xl transition duration-350 hover:text-default {{ (request()->routeIs('contact')) ? 'bg-primary text-default' : '' }}"><a href="{{ route('contact') }}">Kontakt</a></li>
+<header class="site-header bg-white pt-4 pb-3 xl:pt-6" x-data="{ open: false }"
+        @resize.window="if (window.matchMedia('(min-width: 80rem)').matches) open = false"
+        @keydown.escape="if (open) { open = false; $refs.toggle.focus() }">
+    <nav aria-label="Glavna navigacija" class="site-wrap flex flex-wrap items-center justify-between rounded-xl border border-[#e6e6ec] px-4 py-2 font-body font-medium xl:px-8 xl:py-1">
+        <a href="{{ route('home') }}" aria-label="Reunion – početna" @if(request()->routeIs('home')) aria-current="page" @endif>
+            <img src="{{ asset('images/logo.png') }}" width="2492" height="847" alt="Reunion" class="-ml-3 w-40 xl:w-52">
+        </a>
+        <button type="button" x-ref="toggle" aria-controls="site-menu" aria-expanded="false" :aria-expanded="open"
+                aria-label="Glavni meni" @click="open = !open" class="grid size-11 cursor-pointer place-items-center xl:hidden">
+            <svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6">
+                <path :d="open ? 'M5 5L19 19 M5 19L19 5' : 'M2 6H22 M2 12H22 M2 18H22'" />
+            </svg>
+        </button>
+        <div id="site-menu" :data-open="open" class="w-full pb-4 xl:contents xl:pb-0">
+            <ul class="mb-4 flex flex-col xl:mb-0 xl:flex-row xl:gap-8">
+                @foreach (['o-nama' => 'O nama', 'services' => 'Usluge', 'b4b' => 'B4B', 'portfolio' => 'Portfolio', 'post' => 'Novosti', 'contact' => 'Kontakt'] as $routeName => $label)
+                    <li>
+                        <a href="{{ route($routeName) }}" @if(request()->routeIs($routeName)) aria-current="page" @endif
+                           class="block py-3 hover:text-[#5030e8] aria-[current=page]:text-[#5030e8]">{{ $label }}</a>
+                    </li>
+                @endforeach
             </ul>
-        </nav>
-
-        <!-- Dugme (desktop) -->
-        <div class="hidden md:inline-block">
-            <a data-quote="header" href="{{ route('project-inquiry') }}" class="font-heading bg-primary
-text-xs sm:text-sm md:text-sm lg:text-md
-px-3 sm:px-4 md:px-4 lg:px-8
-py-2 md:py-3 lg:py-4
-rounded-2xl text-default whitespace-nowrap">
-                Zatraži ponudu &rarr;
-            </a>
+            <a data-quote="header" href="{{ route('project-inquiry') }}" @if(request()->routeIs('project-inquiry')) aria-current="page" @endif class="site-quote hidden xl:inline-flex">Zatraži ponudu <span aria-hidden="true">→</span></a>
+            <a data-quote="mobile_menu" href="{{ route('project-inquiry') }}" @if(request()->routeIs('project-inquiry')) aria-current="page" @endif class="site-quote inline-flex xl:hidden">Zatraži ponudu <span aria-hidden="true">→</span></a>
         </div>
-
-        <!-- Hamburger (mobile) -->
-        <div class="md:hidden">
-            <button @click="open = ! open" class="font-heading px-8 py-4 rounded-2xl text-default cursor-pointer" aria-label="mobile-btn">
-                <i class="fa-solid fa-bars text-black text-2xl"></i>
-            </button>
-        </div>
-    </div>
-
-    <!-- Mobilni meni -->
-    <div x-show="open" x-transition class="md:hidden">
-        <nav>
-            <ul class="flex flex-col w-full min-h-screen gap-3 font-heading font-bold text-center leading-10 px-5">
-                <li class="py-2 px-4 hover:bg-primary rounded-xl transition duration-350 hover:text-default"><a href="{{ route('o-nama') }}">O nama</a></li>
-                <li class="py-2 px-4 hover:bg-primary rounded-xl transition duration-350 hover:text-default"><a href="{{ route('services') }}">Usluge</a></li>
-                <li class="py-2 px-4 hover:bg-primary rounded-xl transition duration-350 hover:text-default"><a href="{{ route('b4b') }}">B4B</a></li>
-
-                <li class="py-2 px-4 hover:bg-primary rounded-xl transition duration-350 hover:text-default"><a href="{{ route('portfolio') }}">Portfolio</a></li>
-                <li class="py-2 px-4 hover:bg-primary rounded-xl transition duration-350 hover:text-default"><a href="{{ route('post') }}">Novosti</a></li>
-                <li class="py-2 px-4 hover:bg-primary rounded-xl transition duration-350 hover:text-default"><a href="{{ route('contact') }}">Kontakt</a></li>
-                <li class="py-2 px-4 hover:bg-primary rounded-xl transition duration-350 hover:text-default"><a data-quote="mobile_menu" href="{{ route('project-inquiry') }}">Zatraži ponudu</a></li>
-                <div class="flex text-center mt-10">
-                    <ul class="flex font-heading gap-x-2 text-center mx-auto">
-                        <li><a href="" class="hover:text-primary">facebook</a></li>|
-                        <li><a href="" class="hover:text-primary">instagram</a></li>|
-                        <li><a href="" class="hover:text-primary">linkedIn</a></li>
-                    </ul>
-
-                </div>
-
-            </ul>
-
-        </nav>
-    </div>
+    </nav>
 </header>

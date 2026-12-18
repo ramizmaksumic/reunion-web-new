@@ -14,10 +14,10 @@
 
 <section class="bg-secondary md:py-20">
 
-    <div class="grid grid-cols-1 md:grid-cols-3 justify-between mx-auto max-w-screen-2xl gap-x-5">
+    <div class="grid grid-cols-1 md:grid-cols-3 [overflow-wrap:anywhere] justify-between mx-auto max-w-screen-2xl gap-x-5">
 
         <!-- Lijeva kolona 2/3 -->
-        <div class="col-span-2">
+        <div class="md:col-span-2">
             <div>
                 <img src="{{ URL::asset('storage/' . $project->image) }}" alt="" class="rounded-xl px-3 md:px-0">
             </div>
@@ -43,7 +43,7 @@
         <div class="col-span-1 mt-5 md:mt-0 mb-5 px-5 md:px-0">
 
             <!-- Naziv kategorije -->
-            <div class="bg-primary rounded-2xl py-3 px-5">
+            <div class="bg-primary rounded-2xl py-3 px-3 lg:px-5">
                 <h3 class="font-heading text-3xl text-default uppercase">{{$project->category->name}}</h3>
                 <p class="font-body text-default mt-5">Klijent: {{$project->name}}</p>
             </div>
@@ -55,7 +55,7 @@
             </div>
             <div class="bg-default rounded-2xl py-3 px-5 mt-5">
                 <h4 class="font-heading font-bold mt-5">
-                    <span class="flex flex-row">
+                    <span class="flex flex-wrap items-center gap-y-3">
 
 
 

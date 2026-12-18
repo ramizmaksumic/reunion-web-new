@@ -45,10 +45,10 @@
     @endif
 </head>
 
-<body class="font-sans antialiased overflow-x-hidden">
+<body id="site-top" class="font-sans antialiased overflow-x-hidden">
     @php
         $showCookieConsent = request()->routeIs(
-            'home', 'o-nama', 'services', 'web-design', 'web-dev', 'social-media',
+            'home', 'o-nama', 'services', 'web-design', 'web-shop', 'seo-optimization', 'website-maintenance', 'social-media-management', 'web-dev', 'social-media',
             'google-ads', 'pr-komunikacija', 'foto-video', 'branding', 'team-building',
             'b4b', 'ramiz-maksumic', 'maher-al-osta', 'irma-kajan', 'portfolio',
             'single-portfolio', 'contact', 'post', 'single-post', 'project-inquiry',

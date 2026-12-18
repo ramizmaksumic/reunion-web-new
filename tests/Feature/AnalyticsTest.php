@@ -20,7 +20,7 @@ it('fails closed for an unusable stream', function ($id) {
 
 it('exposes only approved public page metadata', function () {
     config(['analytics.enabled' => true]);
-    foreach (['/izrada-web-stranica' => 'service_detail', '/zatrazi-ponudu' => 'inquiry',
+    foreach (['/izrada-web-stranica' => 'service_detail', '/izrada-web-shopa' => 'service_detail', '/seo-optimizacija' => 'service_detail', '/odrzavanje-web-stranica' => 'service_detail', '/vodjenje-drustvenih-mreza' => 'service_detail', '/zatrazi-ponudu' => 'inquiry',
         '/politika-kolacica' => 'legal', '/kontakt' => 'contact'] as $path => $type) {
         $this->get($path.'?secret=private')->assertOk()->assertSee(json_encode([
             'id' => 'G-TEST123456', 'debug' => false, 'type' => $type,

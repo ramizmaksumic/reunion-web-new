@@ -13,7 +13,7 @@ class SitemapController extends Controller
     public function __invoke(): Response
     {
         $routes = [
-            'home', 'o-nama', 'services', 'web-design', 'web-dev', 'social-media',
+            'home', 'o-nama', 'services', 'web-design', 'web-shop', 'seo-optimization', 'website-maintenance', 'social-media-management', 'web-dev', 'social-media',
             'google-ads', 'pr-komunikacija', 'foto-video', 'branding', 'team-building',
             'b4b', 'contact', 'portfolio', 'post', 'project-inquiry',
             'privacy-policy', 'cookie-policy',

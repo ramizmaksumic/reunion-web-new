@@ -23,7 +23,7 @@ class InquiryIntegrationTest extends TestCase
 
     public function test_public_pages_use_central_inquiry_cta_instead_of_legacy_forms(): void
     {
-        foreach (['/usluge', '/izrada-web-stranica', '/izrada-web-aplikacija', '/digitalni-marketing', '/google-ads', '/pr-komunikacija', '/foto-video', '/branding', '/team-building', '/b4b', '/o-nama', '/kontakt', '/portfolio'] as $url) {
+        foreach (['/usluge', '/izrada-web-stranica', '/izrada-web-shopa', '/seo-optimizacija', '/odrzavanje-web-stranica', '/vodjenje-drustvenih-mreza', '/izrada-web-aplikacija', '/digitalni-marketing', '/google-ads', '/pr-komunikacija', '/foto-video', '/branding', '/team-building', '/b4b', '/o-nama', '/kontakt', '/portfolio'] as $url) {
             $response = $this->get($url)->assertOk()
                 ->assertSee('Hajde da razgovaramo o vašem projektu.')
                 ->assertSee('Odaberite uslugu, odgovorite na nekoliko kratkih pitanja')
@@ -63,7 +63,7 @@ class InquiryIntegrationTest extends TestCase
 
     public function test_all_legacy_embeds_are_replaced_including_unrouted_templates(): void
     {
-        foreach (['services', 'web-design', 'web-dev', 'web-aplikacije', 'social-media', 'google-ads', 'pr', 'foto-video', 'branding', 'team-building', 'b4b', 'about-us', 'contact', 'portfolio', 'price'] as $view) {
+        foreach (['services', 'web-design', 'web-shop', 'seo-optimization', 'website-maintenance', 'social-media-management', 'web-dev', 'web-aplikacije', 'social-media', 'google-ads', 'pr', 'foto-video', 'branding', 'team-building', 'b4b', 'about-us', 'contact', 'portfolio', 'price'] as $view) {
             $source = file_get_contents(resource_path('views/'.$view.'.blade.php'));
             $this->assertStringContainsString('<x-project-inquiry-cta />', $source, $view);
             $this->assertStringNotContainsString('<x-form', $source, $view);

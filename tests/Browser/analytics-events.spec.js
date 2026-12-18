@@ -86,7 +86,7 @@ for (const content of [false, true]) {
                 }
             });
         });
-        if (!content && isMobile) await page.getByRole('button', { name: 'mobile-btn' }).tap();
+        if (!content && isMobile) await page.getByRole('button', { name: 'Glavni meni' }).tap();
         const root = page.getByRole(content ? 'main' : 'banner');
         const link = root.getByRole('link', { name: /Zatraži ponudu/ });
         if (isMobile) await link.tap();
@@ -105,13 +105,8 @@ for (const content of [false, true]) {
 
 test('trusted contact clicks omit destinations and never replay pre-consent input', async ({ page, tag }) => {
     await page.goto('/politika-privatnosti');
-    await page.evaluate(() => {
-        const phone = document.createElement('a');
-        phone.href = 'tel:+12025550123';
-        phone.textContent = 'Fixture phone';
-        document.querySelector('footer').prepend(phone);
-    });
-    const phone = page.getByRole('link', { name: 'Fixture phone' });
+    const phone = page.locator('footer address a[href="tel:+38761091118"]');
+    await expect(phone).toBeVisible();
     await email(page);
     await inactive(page, tag);
     tag.expected = 1;
@@ -147,3 +142,28 @@ test('public team exclusion and direct guest responses omit metadata with prior 
         expect(result).toEqual([200, path, false, false]);
     }
 });
+
+for (const section of ['hero', 'final']) {
+    for (const granted of [false, true]) {
+        test('home ' + section + ' quote with analytics consent ' + granted, async ({ page, tag }) => {
+            tag.expected = granted ? 2 : 0;
+            await page.goto('/');
+            const home = fields('home', '/');
+            await choose(page, granted);
+            if (granted) await initialized(page, initial(home));
+            else await inactive(page, tag);
+            await page.evaluate(() => window.addEventListener('click', () => {
+                sessionStorage.setItem('home-quote-events', JSON.stringify((window.dataLayer || [])
+                    .filter(args => args[0] === 'event').map(args => Array.from(args))));
+            }, { once: true }));
+            await page.locator('.home-' + section + ' [data-quote="content"]').click();
+            await expect(page).toHaveURL('/zatrazi-ponudu');
+            if (granted) await initialized(page, initial(fields('inquiry', '/zatrazi-ponudu')));
+            else await inactive(page, tag);
+            expect(await page.evaluate(() => JSON.parse(sessionStorage.getItem('home-quote-events')))).toEqual(granted ? [
+                event(home, 'page_view'),
+                event(home, 'quote_cta_click', { cta_location: 'content', source_page_type: 'home' }),
+            ] : []);
+        });
+    }
+}

@@ -1,65 +1,52 @@
-<footer class="bg-primary text-default">
-    <div class="max-w-screen-2xl mx-auto px-6 py-12 grid grid-cols-1 md:grid-cols-3 gap-10">
-        <!-- Logo + opis -->
-        <div>
-            <picture>
-                <!-- mobile -->
-                <source
-                    srcset="{{ URL::asset('images/Reunion-footer-logo-mobile.png') }}"
-                    media="(max-width: 768px)">
-
-                <!-- desktop fallback -->
-                <img
-                    src="{{ URL::asset('images/Reunion-footer-logo-mobile.png') }}"
-                    width="300"
-                    height="102"
-                    alt="Reunion logo"
-                    class="w-[200px] h-[68px]  md:w-[300px] md:h-[102px]"
-                    loading="eager"
-                    fetchpriority="high">
-            </picture>
-            <p class="text-sm leading-relaxed max-w-md font-body">
-                Reunion web & marketing agencija se bavi dizajnom i izradom web stranica, web aplikacija, kao i digitalnlim marketingom.
-                Vezane usluge su oglašavanje (Google ads, Facebook & Instagram ads), kao i profesionalna fotografija.
-            </p>
-        </div>
-
-        <!-- Usluge -->
-        <div class="md:text-center font-heading">
-            <p class="text-2xl mb-4">Usluge</p>
-            <ul class="space-y-2 text-sm">
-                <li><a href="{{ route('web-design') }}" class="hover:underline">Izrada web stranica</a></li>
-                <li><a href="{{ route('web-dev') }}" class="hover:underline">Izrada web aplikacija</a></li>
-                <li><a href="{{ route('social-media') }}" class="hover:underline">Digitalni marketing</a></li>
-                <li><a href="{{ route('google-ads') }}" class="hover:underline">Google & Meta ads</a></li>
-                <li><a href="{{ route('pr-komunikacija') }}" class="hover:underline">PR & Eventi</a></li>
-                <li><a href="{{ route('branding') }}" class="hover:underline">Branding & dizajn</a></li>
-            </ul>
-        </div>
-
-        <!-- Kontakt podaci -->
-        <div class="md:text-right font-heading">
-            <p class="text-2xl mb-4">Kontakt podaci</p>
-            <p class="font-heading text-sm">Adresa: Blagaj bb, 88 000 Mostar</p>
-            <p class="font-heading text-sm">Telefon: +387 61 091 118</p>
-            <p class="font-heading text-sm">Telefon: +387 61 910 161</p>
-            <p class="font-heading text-sm">Email: info@reunionagencija.com</p>
-            <div class="mt-4 flex md:justify-end gap-4 text-sm">
-                <a href="#">Facebook</a>|
-                <a href="#">Instagram</a>
+<footer class="site-footer">
+    <div class="site-wrap">
+        <div class="footer-brand">
+            <div>
+                <img src="{{ asset('images/logo-white.png') }}" alt="Reunion" width="2492" height="847" loading="lazy">
+                <p>Digitalna rješenja prilagođena potrebama vašeg poslovanja.</p>
             </div>
+            <p class="footer-tagline">WEB / TECHNOLOGY / MARKETING</p>
         </div>
-    </div>
 
-    <!-- Donji red -->
-    <div class=" border-t border-white/20 mt-8">
-        <div class="max-w-screen-2xl mx-auto px-6 py-4 flex flex-col md:flex-row justify-between items-center text-xs font-heading">
-            <p>© 2025 Reunion d.o.o. | developed by Reunion</p>
-            <div class="flex flex-wrap justify-center gap-4 mt-2 md:mt-0">
+        <div class="footer-columns">
+            @foreach(config('homepage.services') as $group => $links)
+                <nav aria-labelledby="footer-group-{{ $loop->iteration }}">
+                    <span class="footer-number" aria-hidden="true">0{{ $loop->iteration }}</span>
+                    <h2 id="footer-group-{{ $loop->iteration }}">{{ $group }}</h2>
+                    <ul>
+                        @foreach($links as $routeName => $label)
+                            <li><a href="{{ route($routeName) }}">{{ $label }}</a></li>
+                        @endforeach
+                    </ul>
+                </nav>
+            @endforeach
+            <section aria-labelledby="footer-contact">
+                <span class="footer-number" aria-hidden="true">04</span>
+                <h2 id="footer-contact">Kontakt</h2>
+                <address>
+                    <p>Blagaj bb, 88 000 Mostar</p>
+                    <a href="tel:+38761091118">+387 61 091 118</a>
+                    <a href="tel:+38761910161">+387 61 910 161</a>
+                    <a href="mailto:info@reunionagencija.com">info@reunionagencija.com</a>
+                </address>
+            </section>
+        </div>
+
+        <div class="footer-row footer-social">
+            <nav aria-label="Društvene mreže">
+                <a href="https://www.facebook.com/Reunionmarketingagencija">Facebook <span aria-hidden="true">↗</span></a>
+                <a href="https://www.instagram.com/reunion_agencija/">Instagram <span aria-hidden="true">↗</span></a>
+                <a href="https://www.linkedin.com/company/reunion-marketing-agencija/">LinkedIn <span aria-hidden="true">↗</span></a>
+            </nav>
+            <a href="#site-top">Nazad na vrh <span aria-hidden="true">↑</span></a>
+        </div>
+
+        <div class="footer-row footer-legal">
+            <p>© {{ now()->year }} Reunion d.o.o. | developed by Reunion</p>
+            <div>
                 @include('partials.policy-links')
                 @if($showCookieConsent ?? false)
-                    <button type="button" data-consent-open aria-haspopup="dialog" aria-controls="cookie-consent-settings"
-                            class="underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-4">
+                    <button type="button" data-consent-open aria-haspopup="dialog" aria-controls="cookie-consent-settings">
                         Postavke kolačića
                     </button>
                 @endif
